@@ -1,5 +1,10 @@
 # 検証手順
 
+## 2026-12-20: TypeScript 7.1・Bun 1.5への移行
+
+- Bun 1.5.0とTypeScript 7.1.2でnative lint／format、型検査、725件Vitest、Electron build、依存監査を実行して成功した。
+- Playwright E2E、Windows配布物の作成・起動、投稿などの実サイト操作、公開は実施していない。
+
 ## 2026-11-10: README本文と配布情報の整備
 
 - 変更したMarkdown文書はプロジェクトのPrettier設定で整形し、対象ファイルの整形検査に合格した。

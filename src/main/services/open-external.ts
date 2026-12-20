@@ -25,7 +25,8 @@ function launchWindowsDefaultBrowser(url: string, spawnImpl: typeof spawn): Prom
 
 export async function openExternalUrl(url: string, deps: OpenExternalDeps = {}): Promise<void> {
   const platform = deps.platform ?? process.platform;
-  const openExternalImpl = deps.openExternalImpl ?? shell.openExternal;
+  const openExternalImpl =
+    deps.openExternalImpl ?? ((targetUrl: string) => shell.openExternal(targetUrl));
   const spawnImpl = deps.spawnImpl ?? spawn;
 
   if (platform === 'win32') {

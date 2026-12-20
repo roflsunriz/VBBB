@@ -29,6 +29,6 @@ Dependabot version update は毎月28日00:00、検証済み PR の自動マー�
 
 electron-builder を更新するときは `app-builder-lib` の override と `electron-builder-squirrel-windows` の解決版も要求版に揃え、Windows配布ビルドの表示版を確認する。`eslint-plugin-import-x` 4.17.1 は minimatch 11 に存在しない `makeRe` を使うため、`patches/` 内のパッチで `minimatch()` に置き換えている。旧正規表現と異なり、`**` に続く隠しパスは既定では一致しない。該当ルールの有効化やプラグイン更新時は回帰テストを実行し、上流対応後にパッチを削除できるか確認する。
 
-ReactとReact DOMは完全に同じバージョンへ更新し、両方の型定義も対応する版へ揃える。TypeScript ESLintのparserとpluginも一緒に更新する。TypeScriptはparserの対応範囲を確認して選ぶ。2026-10-15時点ではTypeScript 6.0.3を使用し、parser 8.71.2が対応していない7系は採用しない。TypeScript 6ではNode型の自動取り込みに依存せず、`@types/node` と両tsconfigの `types` を明示する。
+ReactとReact DOMは完全に同じバージョンへ更新し、両方の型定義も対応する版へ揃える。TypeScript 7.1では`tsc`を直接使い、lintとformatはBun 1.5のネイティブ機能を使う。Node型の自動取り込みに依存せず、`@types/node` と両tsconfigの `types` を明示する。
 
 CI 完了より Dependabot の分類が遅れる場合は、`callback_workflow_file` が指す呼び出し側 workflow を `workflow_dispatch` し、同じ PR 番号・head SHA・全チェックを再確認する。呼び出し側のファイル名を変える際はこの入力も一緒に更新する。

@@ -33,7 +33,7 @@
 ### 前提条件
 
 - Node.js >= 24
-- Bun >= 1.4（Bun形式のロックファイルを使用）
+- Bun >= 1.5.0（Bun形式のロックファイルを使用）
 
 ### セットアップ
 
@@ -141,4 +141,4 @@ tests/
 
 Dependabot は対象の依存関係を毎月28日00:00（Asia/Tokyo）に確認します。patch／minor 更新は PR のチェック（CI）が成功した後に自動で squash merge されます。CI の失敗ジョブは 1 回だけ再実行します。再失敗時は読み取り権限のジョブで `bun.lock` を再生成し、限定した修正コミットで CI を再実行します。修復できない PR は残します。major 更新も互換性を確認し、同じ月末処理で取り込みます。
 
-React・React DOMと両方の型定義、およびTypeScript ESLintの関連パッケージは、それぞれ同じPRで更新します。ReactとReact DOMは実際にインストールされるバージョンを揃えて検証します。
+React・React DOMと両方の型定義は同じPRで更新します。ReactとReact DOMは実際にインストールされるバージョンを揃えて検証します。lintとformatはBun 1.5のネイティブ機能を使います。

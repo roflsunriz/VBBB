@@ -7,6 +7,10 @@ VBBBの主な変更をこのファイルに記録します。
 
 ## [Unreleased]
 
+### Changed
+
+- TypeScriptを7.1系、Bunを1.5.0へ更新し、ESLint／PrettierをBunネイティブlint／formatへ移行した。削除したESLint pluginの互換テストを廃止し、Vite native config loader互換の設定へ更新した。
+
 ### Fixed
 
 - READMEでfindings.mdへの案内に置き換わっていた本文を復元し、構成・開発・検証の説明をREADMEから直接読めるようにした。移動後のREADME更新は保持した。
